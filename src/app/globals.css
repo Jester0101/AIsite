@@ -1,26 +1,451 @@
 @import "tailwindcss";
 
+/*
+  A&I - The Terminal Strip, light rendition.
+  The page is an installation drawing on the workbench: white drawing paper,
+  printed marker tags, the terminal strip drawn in ink, and conductor colour
+  as printed ink rather than glow. Colour still means conductor function.
+  The rail pitch is the modular grid.
+*/
+
+@theme {
+  /* spacing: half a terminal pitch, so every utility lands on the rail grid */
+  --spacing: 6px;
+
+  /* canvas + elevated surfaces */
+  --color-paper: oklch(98.8% 0.004 112);
+  --color-paper-2: oklch(96.7% 0.008 112);
+  --color-paper-3: oklch(93.6% 0.012 112);
+
+  /* ink: text and the dark bands that pace the scroll */
+  --color-ink: oklch(19% 0.018 145);
+  --color-ink-2: oklch(24% 0.018 145);
+  --color-ink-3: oklch(31% 0.016 145);
+  --color-ink-dim: oklch(43% 0.016 145);
+
+  /* rules and hardware */
+  --color-rule: oklch(88% 0.01 112);
+  --color-rule-strong: oklch(73% 0.014 112);
+  --color-rail: oklch(64% 0.014 145);
+
+  /* conductor colours: semantic wiring inside Patch Field only */
+  --color-pe: oklch(88% 0.19 118); /* the one page-wide accent */
+  --color-pe-2: oklch(94% 0.09 118);
+  --color-pe-deep: oklch(42% 0.12 121);
+  --color-conductor-signal: oklch(58% 0.18 124);
+  --color-conductor-check: oklch(55% 0.18 252);
+  --color-conductor-isolated: oklch(65% 0.17 70);
+  --color-neutral: oklch(43% 0.016 145);
+  --color-live: oklch(42% 0.12 121);
+  --color-fault: oklch(52% 0.2 27);
+
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-tag: var(--font-azeret), "Azeret Mono", ui-monospace, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+
+  /* strong curves; the browser built-ins are too weak to read as intent */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* one terminal pitch */
+  --pitch: 12px;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* browser surfaces belong to the design system too */
+  ::selection {
+    background-color: var(--color-pe);
+    color: var(--color-ink);
+  }
+
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    caret-color: var(--color-pe-deep);
+    scrollbar-color: var(--color-rule-strong) var(--color-paper-2);
+    scrollbar-width: thin;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pe-deep);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  ::placeholder {
+    color: var(--color-ink-dim);
+    opacity: 0.82;
+  }
+
+  button,
+  a,
+  summary,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active,
+  a:active {
+    transform: translateY(1px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* printed marker tag: the repeated artefact that carries identity
+     everywhere, standing in for a logo the agency does not have */
+  .marker {
+    font-family: var(--font-tag);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: 5px 8px 4px;
+    display: inline-block;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+  }
+
+  .marker-pe {
+    background-color: var(--color-pe);
+    color: var(--color-ink);
+  }
+
+  .marker-quiet {
+    font-family: var(--font-tag);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+    font-weight: 600;
+  }
+
+  /* drawing paper: a faint construction grid at the rail pitch */
+  .sheet {
+    background-image:
+      linear-gradient(to right, oklch(0% 0 0 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0% 0 0 / 0.035) 1px, transparent 1px);
+    background-size: calc(var(--pitch) * 4) calc(var(--pitch) * 4);
+  }
+
+  /* the DIN rail, drawn rather than photographed */
+  .rail-drawn {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-rule-strong) 0 1px,
+      transparent 1px 7px
+    );
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  /* Fine commissioning ticks behind the semantic progress conductor. */
+  .process-rail-track {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  /* Homepage process preview: one conductor joins every phase into a route. */
+  .process-preview-conductor {
+    transform: scaleX(0);
+    transition: transform 1100ms var(--ease-out) 260ms;
+  }
+
+  [data-reveal="in"] .process-preview-conductor {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 47.999rem) {
+    .process-preview-route::before {
+      content: "";
+      position: absolute;
+      left: 39px;
+      top: 40px;
+      bottom: 40px;
+      width: 3px;
+      background-color: var(--color-pe-deep);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 900ms var(--ease-out) 240ms;
+    }
+
+    [data-reveal="in"] .process-preview-route::before {
+      transform: scaleY(1);
+    }
+  }
+
+  /*
+    Signature motion: a continuity test travelling a routed wire, exactly what
+    an electrician does after landing a jumper. pathLength=100 keeps the dash a
+    fraction of the run, so every route reads at the same speed.
+  */
+  .continuity {
+    stroke-dasharray: 7 100;
+    animation: continuity-run 2200ms linear infinite;
+  }
+
+  @keyframes continuity-run {
+    from {
+      stroke-dashoffset: 107;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* a wire being landed: drawn once when its route becomes active */
+  .wire-draw {
+    stroke-dasharray: 100;
+    animation: wire-land 680ms var(--ease-out) both;
+  }
+
+  @keyframes wire-land {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* a re-routed sequence arriving, staggered down the run */
+  .step-in {
+    animation: step-in 520ms var(--ease-out) both;
+  }
+
+  .process-insert-enter {
+    animation: process-insert-enter 420ms var(--ease-out) both;
+  }
+
+  .workflow-line-x {
+    animation: workflow-line-x 3400ms var(--ease-in-out) infinite;
+  }
+
+  .workflow-line-y {
+    animation: workflow-line-y 3400ms var(--ease-in-out) infinite;
+  }
+
+  .workflow-node::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background-color: var(--color-pe);
+    opacity: 0;
+    transform: scale(0.82);
+    animation: workflow-node 3400ms var(--ease-in-out) var(--workflow-delay, 0ms) infinite;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes process-insert-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes workflow-line-x {
+    0%, 8% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    18% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes workflow-line-y {
+    0%, 8% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    18% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes workflow-node {
+    0%, 12%, 100% {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+    18%, 31% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    39% {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+  }
+
+  /* indicator lamp on a terminal that participates in the routed process */
+  .lamp-on {
+    box-shadow: 0 0 0 4px color-mix(in oklch, currentColor 18%, transparent);
+  }
+
+  .hero-enter {
+    animation: hero-enter 760ms var(--ease-out) both;
+  }
+
+  .automation-route {
+    container-type: inline-size;
+  }
+
+  .route-token {
+    --route-travel: 286px;
+    animation: route-token 3.2s var(--ease-in-out) infinite;
+  }
+
+  @supports (width: 1cqw) {
+    .route-token {
+      --route-travel: calc(100cqw - 112px);
+    }
+  }
+
+  @keyframes hero-enter {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes route-token {
+    0% { transform: translateX(0); opacity: 0; }
+    12% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { transform: translateX(var(--route-travel)); opacity: 0; }
+  }
+
+  /*
+    A route that does not complete. The token sets off down the wire and stops
+    short of the far end, which is the whole claim of the friction section:
+    the work leaves one system and never lands in the next.
+  */
+  .route-break {
+    animation: route-break 2800ms var(--ease-in-out) infinite;
+  }
+
+  @keyframes route-break {
+    0% { left: 0; opacity: 0; }
+    10% { opacity: 1; }
+    74% { left: 74%; opacity: 1; }
+    100% { left: 74%; opacity: 0; }
+  }
+
+  /* the fault lamp at the end of a route that never closed */
+  .fault-blink {
+    animation: fault-blink 2200ms ease-in-out infinite;
+  }
+
+  @keyframes fault-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /*
+    Scroll reveal, one grammar for the whole page. The hidden state exists
+    only where scripting is enabled, so content can never be stranded
+    invisible when scripts are off or fail to load. Browsers without the
+    `scripting` feature simply show everything, which is the safe direction.
+  */
+  @media (scripting: enabled) {
+    [data-reveal="out"] {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 620ms var(--ease-out),
+      transform 620ms var(--ease-out);
+  }
+}
+
+/*
+  Reduced motion: fewer and gentler, not zero. State transitions that make a
+  change legible stay; travelling and looping motion stops, and every revealed
+  element is simply present.
+*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .continuity {
+    stroke-dasharray: none;
+    opacity: 0.85;
+  }
+
+  [data-reveal="out"] {
+    opacity: 1;
+    transform: none;
+  }
 }
