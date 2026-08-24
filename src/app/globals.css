@@ -477,6 +477,62 @@
   }
 
   /*
+    The probe: the traveling break-dot is a demo of the fault, the cursor
+    swap lets the reader find it themselves. Cursor is hidden only where a
+    real pointer exists — mouse-and-wide, never a touch surface — so the
+    native cursor is never lost on a device that cannot show this back.
+  */
+  @media (hover: hover) and (min-width: 768px) {
+    .route-probe-zone {
+      cursor: none;
+    }
+  }
+
+  /*
+    The travelling break-dot runs an infinite keyframe animation that owns
+    its own opacity, so a plain inline opacity override never wins against
+    it — the dot kept blinking through its own cycle while "hidden". Pausing
+    the animation and forcing opacity with !important is what actually beats
+    a running animation on the same property.
+  */
+  .route-break-held {
+    animation-play-state: paused;
+    opacity: 0 !important;
+  }
+
+  /*
+    Shown by default, hidden only while idle — no fade on the switch. It has
+    to read on the very first frame the pointer lands on the route, not ease
+    into view a beat later.
+  */
+  .route-probe-cursor {
+    opacity: 1;
+  }
+
+  .route-probe-cursor-idle {
+    opacity: 0;
+  }
+
+  /*
+    The packet: a single point of signal travelling the same jumper() path
+    the wire itself is drawn from, so it can never drift off the route. Reads
+    as current moving through a landed patch, not a decorative loop — the
+    glow filter on the circle stays tight (see the SVG <filter>) rather than
+    blooming, so it stays a printed-schematic pulse, not a neon one.
+  */
+  .patch-packet {
+    offset-rotate: 0deg;
+    animation: patch-packet-travel 2600ms var(--ease-in-out) infinite;
+  }
+
+  @keyframes patch-packet-travel {
+    0% { offset-distance: 0%; opacity: 0; }
+    12% { opacity: 1; }
+    86% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+
+  /*
     Scroll reveal, one grammar for the whole page. The hidden state exists
     only where scripting is enabled, so content can never be stranded
     invisible when scripts are off or fail to load. Browsers without the
@@ -518,6 +574,13 @@
   .continuity {
     stroke-dasharray: none;
     opacity: 0.85;
+  }
+
+  /* Same reasoning as .continuity above: hold state, stop the travel. */
+  .patch-packet {
+    animation: none;
+    offset-distance: 100%;
+    opacity: 1;
   }
 
   /*

@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import type { Dict } from "@/content/en";
 import { Marker, roleColor } from "./ui";
@@ -25,6 +26,7 @@ export function MobilePatchField({
   const leftPosition = new Map(leftRoutes.map((route, index) => [route.key, index]));
   const rightPosition = new Map(rightRoutes.map((route, index) => [route.key, index]));
   const fieldHeight = routes.length * MOBILE_ROW_H;
+  const glowFilterId = `patch-glow-mobile-${useId().replace(/:/g, "")}`;
 
   const jumper = (routeKey: string) => {
     const leftIndex = leftPosition.get(routeKey) ?? 0;
@@ -87,6 +89,16 @@ export function MobilePatchField({
               viewBox={`0 0 ${MOBILE_FIELD_W} ${fieldHeight}`}
               className="block"
             >
+              <defs>
+                <filter id={glowFilterId} x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
               {routes.map((routed, index) => {
                 const color = roleColor(routed.role);
                 const d = jumper(routed.key);
@@ -123,6 +135,17 @@ export function MobilePatchField({
                       strokeWidth={1.15}
                       strokeLinecap="round"
                       style={{ animationDelay: `${index * 240}ms` }}
+                    />
+                    <circle
+                      className="patch-packet"
+                      aria-hidden
+                      r={2.5}
+                      fill={color}
+                      filter={`url(#${glowFilterId})`}
+                      style={{
+                        offsetPath: `path("${d}")`,
+                        animationDelay: `${320 + index * 260}ms`,
+                      }}
                     />
                   </g>
                 );

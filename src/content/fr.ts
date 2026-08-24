@@ -471,6 +471,7 @@ export const fr: Dict = {
     next: "Suivant",
     submit: "Envoyer la demande",
     sending: "Envoi",
+    successRoute: "Demande",
     successTitle: "Demande reçue",
     successBody: "Nous lisons chaque message et répondons directement.",
     errorTitle: "L'envoi a échoué",

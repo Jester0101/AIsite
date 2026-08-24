@@ -28,7 +28,7 @@ export type ProcessStage = {
 export type PagesContent = {
   nav: Record<"services" | "process" | "questions" | "data" | "studio" | "work" | "contact" | "menu" | "skip", string>;
   common: Record<"start" | "explore" | "viewService" | "whatWeTouch" | "whatWeBuild" | "deliverables" | "situations" | "outcome" | "client" | "studio" | "systems" | "handover", string>;
-  homeProblems: { marker: string; title: string; lead: string; cards: { title: string; body: string; chips: string[] }[]; action: string };
+  homeProblems: { marker: string; title: string; lead: string; cards: { title: string; body: string; chips: string[] }[]; action: string; probe: string };
   services: { marker: string; title: string; lead: string; items: ServicePage[] };
   process: {
     marker: string;
@@ -77,6 +77,7 @@ const en: PagesContent = {
       { title: "AI is either unused or uncontrolled", body: "Licences exist, but nobody has a safe task, review step or shared way of working.", chips: ["Licences", "Safe task", "Review step"] },
     ],
     action: "Run the free diagnostic",
+    probe: "No continuity",
   },
   services: {
     marker: "02 / Build",
@@ -176,6 +177,7 @@ const fr: PagesContent = {
       { title: "Un petit changement exige un développeur", body: "Votre équipe attend pour publier une page, corriger un flux ou ajouter un champ.", chips: ["Votre équipe", "Développeur", "Publier"] },
       { title: "L'IA est inutilisée ou sans contrôle", body: "Les licences existent, mais pas de tâche sûre, de validation ni de méthode commune.", chips: ["Licences", "Tâche sûre", "Validation"] },
     ], action: "Faire le diagnostic gratuit",
+    probe: "Pas de continuité",
   },
   services: {
     marker: "02 / Construire", title: "Une seule équipe pour les éléments qui doivent fonctionner ensemble.", lead: "Web, logiciel, intégrations et IA appliquée sont les surfaces d'un même système métier. Nous les concevons et les remettons ensemble.",

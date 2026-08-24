@@ -15,6 +15,7 @@ export function PatchField({ hero }: { hero: Dict["hero"] }) {
   const [active, setActive] = useState(0);
   const process = hero.processes[active];
   const headingId = useId();
+  const glowFilterId = `patch-glow-${useId().replace(/:/g, "")}`;
 
   const frameRef = useRef<HTMLDivElement>(null);
   const leftRefs = useRef<Array<HTMLLIElement | null>>([]);
@@ -185,6 +186,17 @@ export function PatchField({ hero }: { hero: Dict["hero"] }) {
               role="img"
               aria-label={process.summary}
             >
+              <defs>
+                {/* a tight halo, not a bloom: this is drawing paper, not neon */}
+                <filter id={glowFilterId} x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
               {centres.left.map((y, index) => (
                 <line
                   key={`stub-l-${index}`}
@@ -243,6 +255,18 @@ export function PatchField({ hero }: { hero: Dict["hero"] }) {
                       strokeWidth={1.15}
                       strokeLinecap="round"
                       style={{ animationDelay: `${index * 240}ms` }}
+                    />
+                    {/* the packet: current riding the same path the wire is drawn from */}
+                    <circle
+                      className="patch-packet"
+                      aria-hidden
+                      r={2.5}
+                      fill={color}
+                      filter={`url(#${glowFilterId})`}
+                      style={{
+                        offsetPath: `path("${d}")`,
+                        animationDelay: `${320 + index * 260}ms`,
+                      }}
                     />
                   </g>
                 );

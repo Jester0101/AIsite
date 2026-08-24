@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CheckCircle } from "@phosphor-icons/react";
 import type { Dict } from "@/content/en";
 import { Marker } from "./ui";
+import { PatchLamp } from "./PatchLamp";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -125,7 +126,32 @@ export function AuditForm({
           <div className="min-w-0 rounded-md border border-rule-strong bg-paper shadow-[0_24px_70px_oklch(19%_0.018_145/0.07)]">
             {status === "ok" ? (
               <div className="step-in p-6 md:p-8">
-                <CheckCircle className="commit-in size-[28px] text-pe-deep" weight="fill" />
+                {/* the request, landed: same wire/lamp language as the hero patch field */}
+                <div className="flex items-center gap-3">
+                  <span className="marker-quiet">{audit.successRoute}</span>
+                  <svg width="52" height="14" viewBox="0 0 52 14" aria-hidden className="shrink-0">
+                    <path
+                      className="wire-draw"
+                      d="M1 7 H51"
+                      pathLength={100}
+                      fill="none"
+                      stroke="var(--color-pe-deep)"
+                      strokeWidth={2.25}
+                      strokeLinecap="round"
+                    />
+                    <path
+                      className="continuity"
+                      d="M1 7 H51"
+                      pathLength={100}
+                      fill="none"
+                      stroke="var(--color-paper)"
+                      strokeWidth={1.15}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <Marker tone="pe">A&amp;I</Marker>
+                  <PatchLamp on color="var(--color-pe-deep)" className="commit-in" style={{ animationDelay: "680ms" }} />
+                </div>
                 <p
                   ref={headingRef}
                   tabIndex={-1}

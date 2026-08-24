@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, CaretDown, WarningCircle } from "@phosphor-icons/react";
 import type { PagesContent } from "@/content/pages";
@@ -20,6 +20,90 @@ function Chip({ children }: { children: ReactNode }) {
     <span className="font-tag whitespace-nowrap rounded-sm border border-rule-strong bg-paper-2 px-[9px] py-[7px] text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-ink md:px-[11px] md:py-2 md:text-[11px]">
       {children}
     </span>
+  );
+}
+
+/**
+ * The route a broken handoff takes, and the probe a reader can run over it.
+ *
+ * The break used to only play itself: a dot travelling the dashed line on a
+ * loop. That is a demonstration, not proof, so on a real pointer (never on
+ * touch, where there is no hover to take over) the cursor itself becomes the
+ * instrument — a crosshair reading a fixed "no continuity", the way an open
+ * circuit reads on a real meter. The travelling dot pauses while the reader
+ * is holding the probe themselves.
+ */
+function RouteBreakZone({ label, children }: { label: string; children: ReactNode }) {
+  const zoneRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const [probing, setProbing] = useState(false);
+  const [probeReady, setProbeReady] = useState(false);
+
+  useEffect(() => {
+    setProbeReady(window.matchMedia("(hover: hover) and (min-width: 768px)").matches);
+  }, []);
+
+  /*
+    The position is written straight to the node, not through state: a
+    setState on every pointermove would re-render this subtree dozens of
+    times a second for no reason the eye can see, and on this page that
+    render pressure was landing as paint glitches on unrelated rows. Only
+    "am I probing at all" is state — it changes twice per hover, not once
+    per pixel.
+  */
+  const onMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || !zoneRef.current) return;
+    const rect = zoneRef.current.getBoundingClientRect();
+    if (cursorRef.current) {
+      cursorRef.current.style.left = `${event.clientX - rect.left}px`;
+    }
+    if (!probing) setProbing(true);
+  };
+
+  return (
+    <div
+      ref={zoneRef}
+      className={`relative mt-5 md:mt-[34px] md:pt-2 ${probeReady ? "route-probe-zone" : ""}`}
+      onPointerMove={probeReady ? onMove : undefined}
+      onPointerLeave={probeReady ? () => setProbing(false) : undefined}
+    >
+      <div aria-hidden className="absolute inset-x-0 top-[15px] border-t border-dashed border-rule-strong md:top-[34px]" />
+      <div
+        aria-hidden
+        className={`route-break absolute top-[30px] hidden size-[9px] rounded-full bg-pe-deep md:block ${probing ? "route-break-held" : ""}`}
+      />
+      {children}
+
+      {probeReady ? (
+        <div
+          ref={cursorRef}
+          aria-hidden
+          className={`route-probe-cursor pointer-events-none absolute top-[30px] z-10 hidden md:block ${probing ? "" : "route-probe-cursor-idle"}`}
+        >
+          {/* centred exactly on the tracked point via an explicit transform, not a Tailwind translate utility: the negative-fraction pair (-translate-x-1/2 -translate-y-1/2) silently compiled to no transform at all in this build */}
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            className="absolute left-0 top-0"
+            style={{ transform: "translate(-50%, -50%)" }}
+          >
+            <circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--color-fault)" strokeWidth="1.25" opacity="0.45" />
+            <circle cx="13" cy="13" r="2.75" fill="var(--color-fault)" />
+            <line x1="13" y1="0.5" x2="13" y2="7" stroke="var(--color-fault)" strokeWidth="1.75" />
+            <line x1="13" y1="19" x2="13" y2="25.5" stroke="var(--color-fault)" strokeWidth="1.75" />
+            <line x1="0.5" y1="13" x2="7" y2="13" stroke="var(--color-fault)" strokeWidth="1.75" />
+            <line x1="19" y1="13" x2="25.5" y2="13" stroke="var(--color-fault)" strokeWidth="1.75" />
+          </svg>
+          <span
+            className="font-tag absolute left-[18px] whitespace-nowrap rounded-sm border border-fault/40 bg-ink px-2 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-fault"
+            style={{ top: 0, transform: "translateY(-50%)" }}
+          >
+            {label}
+          </span>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -133,9 +217,7 @@ export function ProblemFunnel({ content, locale }: { content: PagesContent["home
                         <p className="max-w-[52ch] text-[15px] leading-relaxed text-ink-dim md:text-lg">{card.body}</p>
 
                         {/* the route the work should take, and where it stops */}
-                        <div className="relative mt-5 md:mt-[34px] md:pt-2">
-                          <div aria-hidden className="absolute inset-x-0 top-[15px] border-t border-dashed border-rule-strong md:top-[34px]" />
-                          <div aria-hidden className="route-break absolute top-[30px] hidden size-[9px] rounded-full bg-pe-deep md:block" />
+                        <RouteBreakZone label={content.probe}>
                           <div className="relative flex flex-wrap items-center gap-[10px] md:gap-4">
                             {card.chips.slice(0, -1).map((chip) => (
                               <Chip key={chip}>{chip}</Chip>
@@ -150,7 +232,7 @@ export function ProblemFunnel({ content, locale }: { content: PagesContent["home
                               <span aria-hidden className="fault-blink size-[9px] shrink-0 rounded-full bg-fault md:size-[11px]" />
                             </span>
                           </div>
-                        </div>
+                        </RouteBreakZone>
                       </div>
                     </div>
                   </div>

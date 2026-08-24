@@ -467,6 +467,7 @@ export const en = {
     next: "Next",
     submit: "Send request",
     sending: "Sending",
+    successRoute: "Request",
     successTitle: "Request received",
     successBody: "We read every message and reply directly.",
     errorTitle: "That did not send",
