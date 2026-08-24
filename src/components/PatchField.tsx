@@ -107,7 +107,7 @@ export function PatchField({ hero }: { hero: Dict["hero"] }) {
               type="button"
               aria-pressed={selected}
               onClick={() => setActive(index)}
-              className={`min-h-[58px] min-w-0 px-2 py-3 text-center text-xs leading-tight transition-colors duration-200 ease-out md:min-h-0 md:flex-1 md:px-4 md:text-left md:text-sm ${
+              className={`press min-h-[58px] min-w-0 px-2 py-3 text-center text-xs leading-tight md:min-h-0 md:flex-1 md:px-4 md:text-left md:text-sm ${
                 selected
                   ? "bg-pe text-ink"
                   : "bg-paper text-ink-dim hover:bg-paper-3 hover:text-ink"

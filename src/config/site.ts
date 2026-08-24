@@ -1,7 +1,7 @@
 /**
  * Business facts that should have one source of truth.
- * The studio name is intentionally provisional: the founders have not chosen
- * a final agency name, so public UI uses only their initials.
+ * The studio name is intentionally provisional, and the team is presented by
+ * role rather than by name until the full line-up is settled.
  */
 export const siteConfig = {
   brand: {
@@ -9,8 +9,8 @@ export const siteConfig = {
     legalName: null,
   },
   people: [
-    { id: "alexander", name: "Alexander", image: null },
-    { id: "ivan", name: "Ivan", image: null },
+    { id: "engineering", image: null },
+    { id: "audit", image: null },
   ],
   contact: "ai.automation.lu@gmail.com",
 } as const;

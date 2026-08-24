@@ -7,7 +7,7 @@ type Hero = Dict["hero"];
 type Process = Hero["processes"][number];
 
 const MOBILE_FIELD_W = 72;
-const MOBILE_ROW_H = 88;
+const MOBILE_ROW_H = 64;
 
 export function MobilePatchField({
   hero,
@@ -57,7 +57,7 @@ export function MobilePatchField({
               return (
                 <li
                   key={`${routed.key}-mobile-source`}
-                  className="flex h-[88px] min-w-0 items-center gap-2 border-b border-rule px-2 py-2 last:border-b-0"
+                  className="flex h-[64px] min-w-0 items-center gap-2 border-b border-rule px-2 py-1.5 last:border-b-0"
                   style={{
                     backgroundColor: `color-mix(in oklch, ${color} 8%, var(--color-paper))`,
                   }}
@@ -138,7 +138,7 @@ export function MobilePatchField({
               return (
                 <li
                   key={`${routed.key}-mobile-outcome`}
-                  className="flex h-[88px] min-w-0 items-center gap-2 border-b border-rule px-2 py-2 last:border-b-0"
+                  className="flex h-[64px] min-w-0 items-center gap-2 border-b border-rule px-2 py-1.5 last:border-b-0"
                   style={{
                     backgroundColor: `color-mix(in oklch, ${color} 8%, var(--color-paper))`,
                   }}

@@ -14,7 +14,7 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
       <div aria-hidden className="sheet pointer-events-none absolute inset-0 opacity-60" />
       <div aria-hidden className="pointer-events-none absolute -right-32 top-12 size-[34rem] rounded-full bg-pe-2 blur-3xl" />
 
-      <div className="relative mx-auto flex min-h-[calc(100dvh-68px)] w-full max-w-[1240px] flex-col justify-center px-4 py-8 sm:px-8 lg:py-10">
+      <div className="relative mx-auto flex w-full max-w-[1240px] flex-col justify-center px-4 py-7 sm:px-8 lg:min-h-[calc(100dvh-68px)] lg:py-10">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(34rem,1.18fr)] lg:gap-12">
           <div className="hero-enter" style={{ animationDelay: "70ms" }}>
             <h1
@@ -27,14 +27,14 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
               </span>
             </h1>
 
-            <p className="mt-7 max-w-[40ch] text-lg leading-[1.55] text-ink-dim">
+            <p className="mt-5 max-w-[40ch] text-lg leading-[1.55] text-ink-dim md:mt-7">
               {hero.lead}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
               <Link
                 href={localePath(locale, "/contact")}
-                className="group inline-flex items-center gap-2.5 rounded-sm bg-ink px-5 py-3.5 text-base text-paper no-underline transition-colors duration-200 ease-out hover:bg-pe hover:text-ink"
+                className="press group inline-flex items-center gap-2.5 rounded-sm bg-ink px-5 py-3.5 text-base text-paper no-underline hover:bg-pe hover:text-ink"
                 style={{ fontStretch: "94%", fontWeight: 650 }}
               >
                 {hero.primary}
@@ -42,7 +42,7 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
               </Link>
               <Link
                 href={localePath(locale, "/services")}
-                className="group inline-flex items-center gap-2 px-3 py-3.5 text-base text-ink no-underline transition-colors duration-200 ease-out hover:text-pe-deep"
+                className="press group inline-flex items-center gap-2 px-3 py-3.5 text-base text-ink no-underline hover:text-pe-deep"
                 style={{ fontStretch: "94%", fontWeight: 600 }}
               >
                 {hero.secondary}
@@ -56,7 +56,7 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
           </div>
         </div>
 
-        <ul className="hero-enter mt-8 grid overflow-hidden rounded-md border border-rule bg-paper/88 sm:grid-cols-2 lg:grid-cols-4" style={{ animationDelay: "260ms" }}>
+        <ul className="hero-enter mt-6 grid overflow-hidden rounded-md border border-rule bg-paper/88 sm:grid-cols-2 md:mt-8 lg:grid-cols-4" style={{ animationDelay: "260ms" }}>
           {hero.spec.map((item) => (
             <li key={item.tag} className="flex items-center gap-3 border-b border-rule px-4 py-3.5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
               <Marker tone={item.tag === "EU" ? "pe" : "quiet"} className="shrink-0">

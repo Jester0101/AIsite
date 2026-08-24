@@ -86,7 +86,7 @@ export function ProblemFunnel({ content, locale }: { content: PagesContent["home
                     setAuto(false);
                     setOpen(isOpen ? NONE : index);
                   }}
-                  className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-[14px] py-5 text-left md:grid-cols-[118px_minmax(0,1fr)_44px] md:items-center md:gap-7 md:px-2 md:py-[34px]"
+                  className="press press-row grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-[14px] py-5 text-left md:grid-cols-[118px_minmax(0,1fr)_44px] md:items-center md:gap-7 md:px-2 md:py-[34px]"
                 >
                   <span
                     className="font-tag text-xl leading-none transition-colors duration-[250ms] md:text-[44px] md:leading-[0.8] md:tracking-[-0.04em]"
@@ -162,7 +162,7 @@ export function ProblemFunnel({ content, locale }: { content: PagesContent["home
 
         <Link
           href={localePath(locale, "/questions")}
-          className="group mt-5 flex items-center justify-between gap-3 rounded-md bg-ink px-4 py-[22px] text-lg text-paper no-underline transition-colors duration-200 hover:bg-pe hover:text-ink md:mt-7 md:gap-4 md:px-9 md:py-5 md:text-[22px]"
+          className="press press-row group mt-5 flex items-center justify-between gap-3 rounded-md bg-ink px-4 py-[22px] text-lg text-paper no-underline hover:bg-pe hover:text-ink md:mt-7 md:gap-4 md:px-9 md:py-5 md:text-[22px]"
           style={{ fontStretch: "92%", fontWeight: 650, letterSpacing: "-0.02em" }}
         >
           <span className="flex items-center gap-4">

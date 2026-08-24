@@ -124,8 +124,8 @@ export function AuditForm({
 
           <div className="min-w-0 rounded-md border border-rule-strong bg-paper shadow-[0_24px_70px_oklch(19%_0.018_145/0.07)]">
             {status === "ok" ? (
-              <div className="p-6 md:p-8">
-                <CheckCircle className="size-[28px] text-pe-deep" weight="fill" />
+              <div className="step-in p-6 md:p-8">
+                <CheckCircle className="commit-in size-[28px] text-pe-deep" weight="fill" />
                 <p
                   ref={headingRef}
                   tabIndex={-1}
@@ -139,7 +139,7 @@ export function AuditForm({
                 </p>
               </div>
             ) : status === "error" ? (
-              <div className="p-6 md:p-8">
+              <div className="step-in p-6 md:p-8">
                 <p
                   ref={headingRef}
                   tabIndex={-1}
@@ -181,7 +181,7 @@ export function AuditForm({
                   ))}
                 </ol>
 
-                <div className="p-6 md:p-8">
+                <div key={step} className="step-in p-6 md:p-8">
                   <p
                     ref={headingRef}
                     tabIndex={-1}

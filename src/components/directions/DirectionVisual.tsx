@@ -1,40 +1,22 @@
-import type { ComponentType } from "react";
-import { CheckCircle } from "@phosphor-icons/react";
-import { AiDirectionVisual } from "./AiDirectionVisual";
-import { AutomationDirectionVisual } from "./AutomationDirectionVisual";
-import { SoftwareDirectionVisual } from "./SoftwareDirectionVisual";
-import type { DirectionItem, DirectionVisualLabels } from "./types";
-import { WebDirectionVisual } from "./WebDirectionVisual";
+import { DirectionChain } from "./DirectionChain";
+import type { ChainLabels, DirectionItem } from "./types";
+import { Marker } from "../ui";
 
-type VisualComponent = ComponentType<{ labels: DirectionVisualLabels }>;
-
-const visualByDirection: Record<string, VisualComponent> = {
-  web: WebDirectionVisual,
-  software: SoftwareDirectionVisual,
-  automation: AutomationDirectionVisual,
-  ai: AiDirectionVisual,
-};
-
-export function DirectionVisual({ item }: { item: DirectionItem }) {
-  const Visual = visualByDirection[item.id] ?? WebDirectionVisual;
-
+/**
+ * The frame around the chain. It carries the direction's name and nothing
+ * else: the state and the outcome are read off the chain itself, so a tick
+ * and a promise sitting on top of the diagram would only say it twice.
+ */
+export function DirectionVisual({ item, labels }: { item: DirectionItem; labels: ChainLabels }) {
   return (
-    <div
-      className="relative min-h-[330px] overflow-hidden rounded-md border border-rule-strong bg-paper-2 p-5 sm:p-7"
-      role="img"
-      aria-label={`${item.name}: ${item.summary}`}
-    >
+    <figure className="relative flex min-h-[330px] flex-col overflow-hidden rounded-md border border-rule-strong bg-paper-2 p-5 sm:p-7">
       <div aria-hidden className="sheet pointer-events-none absolute inset-0 opacity-55" />
-      <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <span className="marker-quiet">{item.name}</span>
-        <span className="flex items-center gap-2 text-xs font-semibold text-pe-deep">
-          <CheckCircle className="size-[17px]" weight="fill" />
-          {item.visual.status}
-        </span>
+      <figcaption className="relative flex flex-wrap items-center justify-between gap-3">
+        <Marker tone="quiet">{item.name}</Marker>
+      </figcaption>
+      <div className="relative flex flex-1 flex-col">
+        <DirectionChain item={item} labels={labels} />
       </div>
-      <div className="relative">
-        <Visual labels={item.visual} />
-      </div>
-    </div>
+    </figure>
   );
 }

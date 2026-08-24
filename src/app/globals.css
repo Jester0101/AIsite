@@ -57,6 +57,7 @@
 }
 
 @layer base {
+
   html {
     background-color: var(--color-paper);
     scroll-behavior: smooth;
@@ -175,31 +176,13 @@
 
   /* Homepage process preview: one conductor joins every phase into a route. */
   .process-preview-conductor {
+    transform-origin: left;
     transform: scaleX(0);
     transition: transform 1100ms var(--ease-out) 260ms;
   }
 
   [data-reveal="in"] .process-preview-conductor {
     transform: scaleX(1);
-  }
-
-  @media (max-width: 47.999rem) {
-    .process-preview-route::before {
-      content: "";
-      position: absolute;
-      left: 39px;
-      top: 40px;
-      bottom: 40px;
-      width: 3px;
-      background-color: var(--color-pe-deep);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 900ms var(--ease-out) 240ms;
-    }
-
-    [data-reveal="in"] .process-preview-route::before {
-      transform: scaleY(1);
-    }
   }
 
   /*
@@ -233,6 +216,99 @@
     }
     to {
       stroke-dashoffset: 0;
+    }
+  }
+
+  /*
+    Press feedback, on pointer-down rather than on release.
+
+    Everything interactive here had a hover transition and nothing on the
+    press itself, so on a phone — where most of these visitors arrive — a tap
+    produced no acknowledgement at all until the next screen rendered. The
+    scale is small enough to read as the control taking the load rather than
+    as an animation, and it is short enough that it never delays the action.
+  */
+  .press {
+    transition:
+      transform 110ms var(--ease-out),
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  .press:active {
+    transform: scale(0.978);
+  }
+
+  /* A full-width row would look loose at the same ratio; hold it tighter. */
+  .press-row:active {
+    transform: scale(0.994);
+  }
+
+  /*
+    The menu is an absolutely positioned panel, so it grows from the control
+    that opened it rather than from zero height — the spatial relationship is
+    the point, and animating its block size would fight the layout.
+  */
+  .menu-panel {
+    transform-origin: top right;
+  }
+
+  details[open] > .menu-panel {
+    animation: menu-in 180ms var(--ease-out) both;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+  }
+
+  /*
+    The one moment on the site worth a beat of its own: the enquiry has just
+    been sent. Rare, high-emotion, and it was rendering flat.
+  */
+  .commit-in {
+    animation: commit-in 380ms var(--ease-out) both;
+  }
+
+  @keyframes commit-in {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+  }
+
+  /*
+    The process run.
+
+    It used to be four equal cards side by side, and because each phase's copy
+    is a different length, the "what changes" and "you receive" blocks started
+    at four different heights — the section that claims to be about a legible
+    route was the one thing on the page that did not line up. Above md the
+    phases dissolve into the parent grid so every column shares the same three
+    rows, and alignment stops depending on how long a translation happens to
+    be. Below md they are ordinary stacked blocks on a rail.
+  */
+  @media (min-width: 768px) {
+    .run-phase {
+      display: contents;
+    }
+
+    .run-phase > * {
+      grid-column: var(--col);
+    }
+
+    .run-node {
+      grid-row: 1;
+    }
+
+    .run-change {
+      grid-row: 2;
+    }
+
+    .run-result {
+      grid-row: 3;
     }
   }
 
@@ -444,8 +520,38 @@
     opacity: 0.85;
   }
 
+  /*
+    Reduced motion asks for less vestibular movement, not less feedback: the
+    press still has to acknowledge itself, so it stops scaling and dims.
+  */
+  .press:active,
+  .press-row:active {
+    transform: none;
+    opacity: 0.72;
+  }
+
   [data-reveal="out"] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+  Two preferences the chrome never answered. The header is a translucent
+  layer over scrolling content, which is exactly the surface these settings
+  exist to control.
+*/
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-material {
+    background-color: var(--color-paper);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .chrome-material {
+    background-color: var(--color-paper);
+    backdrop-filter: none;
+    border-color: var(--color-ink);
   }
 }

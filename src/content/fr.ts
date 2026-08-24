@@ -112,8 +112,9 @@ export const fr: Dict = {
   directions: {
     designation: "X4",
     title: "Un studio, quatre façons de construire",
-    lead: "Choisissez le problème, pas un département. Ivan cadre le besoin métier et Alexander mène l'ingénierie jusqu'à la remise.",
+    lead: "Choisissez le problème, pas un département. Les personnes qui cadrent le besoin métier sont celles qui mènent l'ingénierie jusqu'à la remise.",
     switchLabel: "Choisir une direction",
+    chain: { in: "ENTRÉE", via: "VIA", insert: "AJOUT", out: "SORTIE", gate: "CONTRÔLE" },
     includesLabel: "Ce que cela couvre",
     deliverLabel: "Ce que vous obtenez",
     items: [
@@ -348,10 +349,10 @@ export const fr: Dict = {
   team: {
     designation: "X7",
     title: "L'audit et l'ingénierie restent dans la même conversation",
-    lead: "Ivan identifie le problème métier. Alexander porte la solution technique. Tous deux restent présents à chaque point de contrôle.",
+    lead: "Un rôle identifie le problème métier, l'autre porte la solution technique. Tous deux restent présents à chaque point de contrôle.",
     roles: [
-      { name: "Alexander", role: "Ingénieur principal", body: "Architecture, logiciel, intégrations, mise en œuvre de l'IA et livraison technique." },
-      { name: "Ivan", role: "Audit et croissance", body: "Diagnostic métier, questions client, contexte marketing et définition du résultat." },
+      { role: "Ingénieur principal", body: "Architecture, logiciel, intégrations, mise en œuvre de l'IA et livraison technique." },
+      { role: "Audit et croissance", body: "Diagnostic métier, questions client, contexte marketing et définition du résultat." },
     ],
     body: [
       "Il n'y a pas de transfert commercial vers une équipe de réalisation inconnue.",
@@ -420,7 +421,7 @@ export const fr: Dict = {
     title: "Commencez par un problème",
     lead: "La première évaluation est gratuite. Si un travail payant est utile, nous décidons d'une étape, montrons le résultat, puis discutons seulement de la suite.",
     assurances: [
-      "Ivan ou Alexander répond directement.",
+      "Vous recevez une réponse de la personne qui ferait le travail.",
       "Votre idée n'a pas besoin d'une spécification technique.",
       "Aucun paiement du projet complet n'est demandé au départ.",
     ],
@@ -471,7 +472,7 @@ export const fr: Dict = {
     submit: "Envoyer la demande",
     sending: "Envoi",
     successTitle: "Demande reçue",
-    successBody: "Ivan ou Alexander lira votre message et vous répondra directement.",
+    successBody: "Nous lisons chaque message et répondons directement.",
     errorTitle: "L'envoi a échoué",
     errorBody: "Le formulaire n'a pas pu nous joindre. Écrivez-nous directement, nous reprendrons à partir de là.",
     errorAction: "Nous écrire directement",

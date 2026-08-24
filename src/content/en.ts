@@ -108,8 +108,9 @@ export const en = {
   directions: {
     designation: "X4",
     title: "One studio, four ways to build",
-    lead: "Choose the problem, not a department. Ivan frames the business need and Alexander carries the engineering through handover.",
+    lead: "Choose the problem, not a department. The people who frame the business need are the same ones who carry the engineering through handover.",
     switchLabel: "Choose a direction",
+    chain: { in: "IN", via: "VIA", insert: "NEW", out: "OUT", gate: "GATE" },
     includesLabel: "What it covers",
     deliverLabel: "What you end up with",
     items: [
@@ -344,10 +345,10 @@ export const en = {
   team: {
     designation: "X7",
     title: "Audit and engineering stay in the same conversation",
-    lead: "Ivan identifies the business problem. Alexander owns the technical solution. Both stay through every checkpoint.",
+    lead: "One role identifies the business problem, another owns the technical solution, and both stay through every checkpoint.",
     roles: [
-      { name: "Alexander", role: "Lead engineer", body: "Architecture, software, integrations, AI implementation and technical delivery." },
-      { name: "Ivan", role: "Audit and growth", body: "Business diagnosis, client questions, marketing context and outcome definition." },
+      { role: "Lead engineer", body: "Architecture, software, integrations, AI implementation and technical delivery." },
+      { role: "Audit and growth", body: "Business diagnosis, client questions, marketing context and outcome definition." },
     ],
     body: [
       "There is no sales handoff to an unknown delivery team.",
@@ -416,7 +417,7 @@ export const en = {
     title: "Start with one problem",
     lead: "The first assessment is free. If paid work makes sense, we agree one phase, show the result and only then discuss what comes next.",
     assurances: [
-      "Ivan or Alexander replies directly.",
+      "You get a reply from the person who would do the work.",
       "Your idea does not need a technical specification.",
       "No full-project payment is required upfront.",
     ],
@@ -467,7 +468,7 @@ export const en = {
     submit: "Send request",
     sending: "Sending",
     successTitle: "Request received",
-    successBody: "Ivan or Alexander will read this and reply directly.",
+    successBody: "We read every message and reply directly.",
     errorTitle: "That did not send",
     errorBody: "The form could not reach us. Write to us directly and we will pick it up from there.",
     errorAction: "Email us instead",

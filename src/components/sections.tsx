@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  CaretDown,
   CheckCircle,
   CloudCheck,
   Key,
@@ -12,6 +11,7 @@ import type { Dict } from "@/content/en";
 import { Section } from "./ui";
 import { Reveal } from "./Reveal";
 import { ProcessInsert } from "./ProcessInsert";
+import { FaqAccordion } from "./FaqAccordion";
 
 export function Engagement({ dict }: { dict: Dict }) {
   const { engagement } = dict;
@@ -135,9 +135,8 @@ export function Team({ dict }: { dict: Dict }) {
           </div>
           <div className="grid sm:grid-cols-2">
             {team.roles.map((person) => (
-              <article key={person.name} className="border-b border-rule p-7 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 md:p-10 lg:p-12">
-                <p className="marker-quiet text-pe-deep">{person.role}</p>
-                <h3 className="mt-6 text-4xl leading-none tracking-[-0.04em] text-ink" style={{ fontStretch: "86%", fontWeight: 700 }}>{person.name}</h3>
+              <article key={person.role} className="border-b border-rule p-7 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 md:p-10 lg:p-12">
+                <h3 className="text-4xl leading-none tracking-[-0.04em] text-ink" style={{ fontStretch: "86%", fontWeight: 700 }}>{person.role}</h3>
                 <p className="mt-6 max-w-[32ch] text-base leading-relaxed text-ink-dim md:text-lg">{person.body}</p>
               </article>
             ))}
@@ -186,23 +185,7 @@ export function Faq({ dict }: { dict: Dict }) {
           </aside>
         </Reveal>
 
-        <div className="overflow-hidden rounded-md border border-rule-strong bg-paper">
-          {faq.items.map((item, index) => (
-            <Reveal key={item.q} delay={index * 35} className="border-b border-rule last:border-b-0">
-              <details className="group" name="faq-objections" open={index === 0}>
-                <summary className="flex min-h-20 cursor-pointer list-none items-start justify-between gap-5 px-5 py-6 text-lg text-ink transition-colors duration-200 marker:hidden hover:text-pe-deep md:px-7">
-                  <span className="max-w-[38ch]" style={{ fontStretch: "92%", fontWeight: 650 }}>
-                    {item.q}
-                  </span>
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-rule-strong transition-colors duration-200 group-open:border-pe-deep group-open:bg-pe">
-                    <CaretDown className="size-[17px] transition-transform duration-300 group-open:rotate-180" weight="bold" aria-hidden />
-                  </span>
-                </summary>
-                <p className="max-w-[58ch] px-5 pb-7 pr-14 text-base leading-relaxed text-ink-dim md:px-7 md:pr-20">{item.a}</p>
-              </details>
-            </Reveal>
-          ))}
-        </div>
+        <FaqAccordion items={faq.items} />
       </div>
     </Section>
   );
